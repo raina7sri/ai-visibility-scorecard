@@ -204,7 +204,7 @@
     <div class="casestudy">
       <h3 class="cs-sub">Field-Tested in Production</h3>
       <p>Used during the relaunch of an established brand's website and go-to-market after the positioning, site, and content were rebuilt from the ground up.</p>
-      <p class="cs-label">Results — one run, 36 buyer-intent queries × 4 assistants</p>
+      <p class="cs-label">Results — one run, 10 buyer questions × 4 assistants (ChatGPT, Gemini, Perplexity, Claude)</p>
       <p class="cs-mini">Scored</p>
       <div class="big">
         <div>67%<span>Recommendation</span></div>
@@ -239,7 +239,7 @@
   <section class="block" id="try">
     <h2>Try It With Your Own Brand</h2>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h4>Pick Your Queries</h4><p>The buyer-intent questions your customers actually ask in your category.</p></div>
+      <div class="step"><div class="num">1</div><h4>Pick Your Queries</h4><p>Start with about 10 questions buyers actually ask before they choose you, tied to what you sell. Keep the same set for every run so results compare.</p></div>
       <div class="step"><div class="num">2</div><h4>Configure</h4><p>Set your brand, competitors, queries &amp; assistants below.</p></div>
       <div class="step"><div class="num">3</div><h4>Score It</h4><p>Run each query in each assistant and score what you see — here, or <a id="forkStep" href="#" target="_blank" rel="noopener">fork on GitHub</a>.</p></div>
       <div class="step"><div class="num">4</div><h4>Track Progress</h4><p>Score it now as your <b>Baseline</b>. Come back each month and re-score in the <b>Current</b> tab — the dashboard shows your lift.</p></div>
@@ -373,7 +373,7 @@ function dash(){
 }
 
 function CASE_HTML(){
-  return `<p><b>Built and measured with this scorecard</b> during the relaunch of an <b>established brand's website and go-to-market</b> — positioning, site, and AEO rebuilt from the ground up (anonymized). Across <b>36 buyer-intent queries × 4 assistants</b>:</p>
+  return `<p><b>Built and measured with this scorecard</b> during the relaunch of an <b>established brand's website and go-to-market</b> — positioning, site, and AEO rebuilt from the ground up (anonymized). Across <b>one run of 10 buyer questions × 4 assistants</b>:</p>
     <div class="big"><div>67%<span>Recommendation</span></div><div>46%<span>Cited (of mentions)</span></div><div>46%<span>Share of voice</span></div><div>2.6<span>Avg position</span></div></div>
     <p class="muted">It surfaced an actionable per-assistant gap — the site was cited in ~71% of ChatGPT and Perplexity answers that named the brand, but in 14% of Gemini's. The same method applies to any launch: a new AI product, a fintech rollout, or a scaleup repositioning its platform.</p>`;
 }
