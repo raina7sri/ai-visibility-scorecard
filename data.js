@@ -11,7 +11,7 @@ window.SCORECARD_DATA = {
   category: "an AI-native workflow platform for growth teams",
 
   // --- who we measure against (AI-category names for clarity) ---
-  assistants: ["ChatGPT", "Gemini", "Perplexity", "Claude"],
+  assistants: ["ChatGPT", "Gemini", "Perplexity", "Claude", "Google AI Overviews", "Google AI Mode"],
   competitors: ["Rowen AI", "Arclight AI", "Meridian AI", "Halston Systems", "Northbeam Labs", "Verdant"],
 
   // --- ground truth for the (optional) Accuracy metric / hallucination check ---

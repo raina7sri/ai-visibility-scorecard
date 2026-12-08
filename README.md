@@ -2,7 +2,7 @@
 
 > Part of **[Aurics](https://github.com/raina7sri/aurics)** — AI-native GTM tools, built in the open. · [aurics.ai](https://aurics.ai)
 
-A free, open-source tool to measure how AI assistants — **ChatGPT, Gemini, Perplexity, and Claude** — recommend, mention, and cite a brand when buyers ask category questions. It answers the question traditional SEO tools can't: **is my brand actually surfacing in AI search?** (Also known as AEO / Answer Engine Optimization.)
+A free, open-source tool to measure how AI answer surfaces — **ChatGPT, Gemini, Perplexity, Claude, and Google's AI Overviews and AI Mode** — recommend, mention, and cite a brand when buyers ask category questions. It answers the question traditional SEO tools can't: **is my brand actually surfacing in AI search?** (Also known as AEO / Answer Engine Optimization.)
 
 Runs entirely in the browser. No backend, no API keys, no cost. Works for any brand or category — from local services to enterprise product launches.
 
@@ -49,7 +49,7 @@ Everything is in **`data.js`** — edit it and reload:
 window.SCORECARD_DATA = {
   brand: "Your Brand",
   competitors: ["Rival A", "Rival B", ...],
-  assistants: ["ChatGPT", "Gemini", "Perplexity", "Claude"],
+  assistants: ["ChatGPT", "Gemini", "Perplexity", "Claude", "Google AI Overviews", "Google AI Mode"],
   queries: ["your buyer-intent query 1", ...],
   demo: { baseline: { /* pre-scored cells */ }, current: {} },
   githubUrl: "...", auricsUrl: "..."
@@ -75,3 +75,7 @@ The bundled dataset scores a **fictional placeholder brand ("ABC")** with **illu
 ## License
 
 MIT — see [LICENSE](LICENSE). Use it, fork it, ship it.
+
+## Changelog
+
+- **2026-12-08:** Google AI Overviews and AI Mode added as default surfaces, with a "No AI answer" mark that is excluded from rates. New per-answer fields: positioning (described in full, partially, or wrongly), third-party pages cited (your off-site list), and ad shown (yours, a competitor's, or none), tracked apart from organic presence. Per-surface table shows "not scored yet" instead of 0%. CSV export restored (the button had no function behind it). Case study corrected to 10 questions × 4 assistants.
