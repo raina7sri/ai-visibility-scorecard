@@ -57,6 +57,8 @@ The demo that loads first is a fictional brand with made-up numbers.
 
 ## Changelog
 
+- **2026-12-11:** README rewritten for readers who are not developers. Case study now described as an education startup.
+
 - **2026-12-10:** Two new per-answer fields and dashboard cards: **Cited page supports answer** (Yes, Partial, No) and **Can act** (right offer, link and phone). Both are in the CSV export. Run guidance now says to mix quick lookups with research questions and to re-run the highest-stakes questions three times, since single runs vary.
 
 - **2026-12-08:** Google AI Overviews and AI Mode added as default surfaces, with a "No AI answer" mark that is excluded from rates. New per-answer fields: positioning (described in full, partially, or wrongly), third-party pages cited (your off-site list), and ad shown (yours, a competitor's, or none), tracked apart from organic presence. Per-surface table shows "not scored yet" instead of 0%. CSV export restored (the button had no function behind it). Case study corrected to 10 questions × 4 assistants.
