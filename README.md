@@ -26,6 +26,8 @@ Runs entirely in the browser. No backend, no API keys, no cost. Works for any br
 | **Citation Rate** | % of mentions where the brand's website is cited/linked as a source |
 | **Accuracy** *(optional)* | factual claims about the brand that are correct ÷ claims made (needs brand ground-truth) |
 | **Average Position** | mean rank when the brand is listed among options (lower is better) |
+| **Cited Page Supports Answer** | % of rated answers where the page cited for the brand backs up what the answer says |
+| **Can Act** | % of rated answers where a buyer could act: right offer, booking link and phone number |
 
 Plus a **per-assistant breakdown** — visibility differs meaningfully across ChatGPT vs Gemini vs Perplexity vs Claude, and that gap is usually where the action is.
 
@@ -77,5 +79,7 @@ The bundled dataset scores a **fictional placeholder brand ("ABC")** with **illu
 MIT — see [LICENSE](LICENSE). Use it, fork it, ship it.
 
 ## Changelog
+
+- **2026-12-10:** Two new per-answer fields and dashboard cards: **Cited page supports answer** (Yes, Partial, No) and **Can act** (right offer, link and phone). Both are in the CSV export. Run guidance now says to mix quick lookups with research questions and to re-run the highest-stakes questions three times, since single runs vary.
 
 - **2026-12-08:** Google AI Overviews and AI Mode added as default surfaces, with a "No AI answer" mark that is excluded from rates. New per-answer fields: positioning (described in full, partially, or wrongly), third-party pages cited (your off-site list), and ad shown (yours, a competitor's, or none), tracked apart from organic presence. Per-surface table shows "not scored yet" instead of 0%. CSV export restored (the button had no function behind it). Case study corrected to 10 questions × 4 assistants.
