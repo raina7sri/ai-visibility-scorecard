@@ -46,7 +46,7 @@ On an education startup's relaunched website (anonymized), one run of 10 buyer q
 
 Mix quick lookups ("best X near me") with research questions ("which X works for my situation"). Answers vary from run to run, so repeat your few most important questions three times.
 
-The demo that loads first is a fictional brand with made-up numbers.
+Two kinds of data appear on the page. The case study figures under "Field-Tested in Production" come from a real run on the education startup's site, anonymized as ABC. The scoring table that loads first is filled with sample data (an illustrative brand and competitors) so the dashboard works before you add your own; it will be replaced with the real December run, anonymized.
 
 ## Files
 
