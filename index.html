@@ -203,7 +203,7 @@
     <h2>Why Trust This?</h2>
     <div class="casestudy">
       <h3 class="cs-sub">Field-Tested in Production</h3>
-      <p>Used during the relaunch of an established brand's website and go-to-market after the positioning, site, and content were rebuilt from the ground up.</p>
+      <p>Used during the relaunch of an education startup's website and go-to-market after the positioning, site, and content were rebuilt from the ground up.</p>
       <p class="cs-label">Results — one run, 10 buyer questions × 4 assistants (ChatGPT, Gemini, Perplexity, Claude)</p>
       <p class="cs-mini">Scored</p>
       <div class="big">
@@ -233,6 +233,8 @@
       <li><b>Average Position</b> — mean rank when you're listed among options (lower is better).</li>
       <li><b>Positioning Right</b> — of answers that describe you, % that describe you the way you position yourself, not a narrower or wrong version.</li>
       <li><b>Third-Party Pages Cited</b> — the other sites each answer relies on. Together they are your off-site list: correct pages that describe you wrongly, then get onto pages already cited, then new ones.</li>
+      <li><b>Cited Page Supports Answer</b> — of rated answers, % where the page cited for your brand actually backs up what the answer says. A citation to a page that says something else is a content gap on that page.</li>
+      <li><b>Can Act</b> — of rated answers, % where a buyer could act on it: the right offer, booking link and phone number. Wrong contact details are an accuracy failure that costs the sale.</li>
       <li><b>Ad Shown</b> — whether a paid placement (yours or a competitor's) appears in the answer. Tracked apart from organic presence.</li>
       <li><b>No AI Answer</b> — Google showed no AI Overview for the query. Excluded from rates and counted separately.</li>
     </ul>
@@ -243,9 +245,9 @@
   <section class="block" id="try">
     <h2>Try It With Your Own Brand</h2>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h4>Pick Your Queries</h4><p>Start with about 10 questions buyers actually ask before they choose you, tied to what you sell. Keep the same set for every run so results compare.</p></div>
+      <div class="step"><div class="num">1</div><h4>Pick Your Queries</h4><p>Start with about 10 questions buyers actually ask before they choose you, tied to what you sell. Mix quick lookups ("best X near me") with research questions ("which X works for my situation"); engines cite different sources for each. Keep the same set for every run so results compare.</p></div>
       <div class="step"><div class="num">2</div><h4>Configure</h4><p>Set your brand, competitors, queries &amp; AI surfaces below. Google AI Overviews and AI Mode are scored as their own surfaces.</p></div>
-      <div class="step"><div class="num">3</div><h4>Score It</h4><p>Run each query in each surface and score what you see: named, recommended, described correctly, which pages are cited, and any ad. Mark <b>No AI answer</b> when Google shows none. Score here, or <a id="forkStep" href="#" target="_blank" rel="noopener">fork on GitHub</a>.</p></div>
+      <div class="step"><div class="num">3</div><h4>Score It</h4><p>Run each query in each surface and score what you see: named, recommended, described correctly, which pages are cited, and any ad. Mark <b>No AI answer</b> when Google shows none. Answers change from run to run: re-run your few highest-stakes questions three times and note how often you're named; treat everything else as a single run. Score here, or <a id="forkStep" href="#" target="_blank" rel="noopener">fork on GitHub</a>.</p></div>
       <div class="step"><div class="num">4</div><h4>Track Progress</h4><p>Score it now as your <b>Baseline</b>. Come back each month and re-score in the <b>Current</b> tab — the dashboard shows your lift.</p></div>
     </div>
     <p class="sidenote"><i>(Everything runs client-side — your scores stay in your browser; nothing is uploaded.)</i></p>
@@ -263,7 +265,7 @@
       <button class="apply" onclick="saveCfg()">Apply</button>
     </details>
     <div class="tablewrap"><table><thead><tr>
-      <th>Query</th><th>Surface</th><th>No AI answer</th><th>Mentioned</th><th>Rec</th><th>Pos</th><th>Positioning</th><th>Cited site</th><th>Third-party pages cited</th><th>Accuracy</th><th>Competitors named</th><th>Ad shown</th><th>Notes</th>
+      <th>Query</th><th>Surface</th><th>No AI answer</th><th>Mentioned</th><th>Rec</th><th>Pos</th><th>Positioning</th><th>Cited site</th><th>Third-party pages cited</th><th>Cited page supports answer</th><th>Can act</th><th>Accuracy</th><th>Competitors named</th><th>Ad shown</th><th>Notes</th>
     </tr></thead><tbody id="rows"></tbody></table></div>
     <p class="resultnote"><b>Result:</b> Review the auto-updated <a href="#dashboard">Summary</a> above as your final result.</p>
   </section>
@@ -294,7 +296,7 @@ let store = JSON.parse(localStorage.getItem(LS) || 'null') || freshStore();
 let run = 'baseline';
 const key = (q, a) => q + ' ||| ' + a;
 const save = () => localStorage.setItem(LS, JSON.stringify(store));
-const cell = (q, a) => { const c = (store[run][key(q, a)] ||= {}); return Object.assign(c, Object.assign({ noai:false, mentioned:false, rec:false, pos:'', posn:'', cited:false, src:'', acc:'', comps:[], ad:'', note:'' }, c)); };
+const cell = (q, a) => { const c = (store[run][key(q, a)] ||= {}); return Object.assign(c, Object.assign({ noai:false, mentioned:false, rec:false, pos:'', posn:'', cited:false, src:'', acc:'', comps:[], ad:'', sup:'', act:'', note:'' }, c)); };
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 function setRun(r){ run=r; document.getElementById('btnBase').classList.toggle('active',r==='baseline'); document.getElementById('btnCur').classList.toggle('active',r==='current'); render(); }
@@ -328,6 +330,8 @@ function render(){
       `<td><select data-k="posn" title="Is the brand described the way it positions itself?"><option value="">—</option>${['Full','Partial','Wrong'].map(o=>`<option ${c.posn===o?'selected':''}>${o}</option>`).join('')}</select></td>`+
       `<td><input type="checkbox" ${c.cited?'checked':''} data-k="cited"></td>`+
       `<td><input type="text" class="note-in" placeholder="domains, * if it names you" value="${esc(c.src)}" data-k="src"></td>`+
+      `<td><select data-k="sup" title="Does the page the answer cites actually support what the answer says about you?"><option value="">—</option>${['Yes','Partial','No'].map(o=>`<option ${c.sup===o?'selected':''}>${o}</option>`).join('')}</select></td>`+
+      `<td><select data-k="act" title="Could a buyer act on this answer: the right offer, link and phone number?"><option value="">—</option>${['Yes','Partial','No'].map(o=>`<option ${c.act===o?'selected':''}>${o}</option>`).join('')}</select></td>`+
       `<td><select data-k="acc"><option value="">—</option>${['Correct','Partial','Wrong'].map(o=>`<option ${c.acc===o?'selected':''}>${o}</option>`).join('')}</select></td>`+
       `<td><div class="comps">${competitors.map(cm=>`<label><input type="checkbox" data-k="comp" data-c="${esc(cm)}" ${c.comps.includes(cm)?'checked':''}>${esc(cm)}</label>`).join('')}</div></td>`+
       `<td><select data-k="ad"><option value="">—</option>${['None','Ours','Competitor'].map(o=>`<option ${c.ad===o?'selected':''}>${o}</option>`).join('')}</select></td>`+
@@ -345,19 +349,20 @@ function render(){
 
 function metrics(which){
   const {queries,assistants}=store.cfg, data=store[which];
-  let total=0,scored=0,noai=0,mentioned=0,rec=0,cited=0,accC=0,accN=0,posS=0,posN=0,compT=0,pFull=0,pN=0,adOurs=0,adComp=0;
+  let total=0,scored=0,noai=0,mentioned=0,rec=0,cited=0,accC=0,accN=0,posS=0,posN=0,compT=0,pFull=0,pN=0,adOurs=0,adComp=0,supY=0,supN=0,actY=0,actN=0;
   queries.forEach(q=>assistants.forEach(a=>{
     total++; const c=data[key(q,a)]; if(!c)return;
     if(c.noai){noai++; return;}
-    if(c.mentioned||c.rec||c.pos||c.cited||c.acc||(c.comps&&c.comps.length)||c.note||c.posn||c.src||c.ad)scored++;
+    if(c.mentioned||c.rec||c.pos||c.cited||c.acc||(c.comps&&c.comps.length)||c.note||c.posn||c.src||c.ad||c.sup||c.act)scored++;
     if(c.mentioned){mentioned++; if(c.pos){posS+=+c.pos;posN++;} if(c.acc){accN++; if(c.acc==='Correct')accC++;} if(c.posn){pN++; if(c.posn==='Full')pFull++;}}
     if(c.rec)rec++; if(c.cited)cited++; compT+=(c.comps||[]).length;
     if(c.ad==='Ours')adOurs++; if(c.ad==='Competitor')adComp++;
+    if(c.sup){supN++; if(c.sup==='Yes')supY++;} if(c.act){actN++; if(c.act==='Yes')actY++;}
   }));
   const pct=(x,y)=>y?Math.round(x/y*100):0;
   return {total,scored,noai,mentioned,rec,cited,mentionRate:pct(mentioned,scored),recRate:pct(rec,scored),
     citeRate:pct(cited,mentioned),accRate:pct(accC,accN),avgPos:posN?(posS/posN).toFixed(1):'—',sov:pct(mentioned,mentioned+compT),
-    posnRate:pct(pFull,pN),posnN:pN,adComp,adOurs};
+    posnRate:pct(pFull,pN),posnN:pN,adComp,adOurs,supRate:pct(supY,supN),supN,actRate:pct(actY,actN),actN};
 }
 
 function dash(){
@@ -371,6 +376,8 @@ function dash(){
     ['Citation rate',m.citeRate+'%','cited site ÷ mentions',d(m.citeRate,b.citeRate)],
     ['Accuracy',m.accRate+'%','facts correct ÷ checked',''],
     ['Positioning right',m.posnN?m.posnRate+'%':'—','described in full ÷ described',d(m.posnRate,b.posnRate)],
+    ['Cited page supports answer',m.supN?m.supRate+'%':'—','fully supported ÷ rated',m.supN&&b.supN?d(m.supRate,b.supRate):''],
+    ['Can act',m.actN?m.actRate+'%':'—','right offer, link & phone ÷ rated',m.actN&&b.actN?d(m.actRate,b.actRate):''],
     ['Competitor ads',m.adComp,'answers with a competitor ad',''],
     ['Avg. position',m.avgPos,'rank when listed',''],
     ['Responses scored',m.scored+'/'+(m.total-m.noai),'coverage'+(m.noai?' · '+m.noai+' with no AI answer':''),'']
@@ -378,7 +385,7 @@ function dash(){
   document.getElementById('cards').innerHTML=cards.map(c=>`<div class="card${c[3]?' delta':''}"><div class="n">${c[1]}${c[3]}</div><div class="l">${c[0]}</div><div class="d">${c[2]}</div></div>`).join('');
   const {queries,assistants}=store.cfg,data=store[run];
   document.getElementById('byAsst').innerHTML='<table><tbody>'+assistants.map(a=>{
-    let t=0,men=0,r=0,ci=0; queries.forEach(q=>{const c=data[key(q,a)];if(!c||c.noai)return;if(!(c.mentioned||c.rec||c.pos||c.cited||c.acc||(c.comps&&c.comps.length)||c.note||c.posn||c.src||c.ad))return;t++;if(c.mentioned)men++;if(c.rec)r++;if(c.cited)ci++;});
+    let t=0,men=0,r=0,ci=0; queries.forEach(q=>{const c=data[key(q,a)];if(!c||c.noai)return;if(!(c.mentioned||c.rec||c.pos||c.cited||c.acc||(c.comps&&c.comps.length)||c.note||c.posn||c.src||c.ad||c.sup||c.act))return;t++;if(c.mentioned)men++;if(c.rec)r++;if(c.cited)ci++;});
     if(!t) return `<tr><td class="a">${esc(a)}</td><td colspan="3" class="muted">not scored yet</td></tr>`;
     return `<tr><td class="a">${esc(a)}</td><td>${Math.round(men/t*100)}% mentioned</td><td>${Math.round(r/t*100)}% rec</td><td>${Math.round(ci/(men||1)*100)}% cited</td></tr>`;
   }).join('')+'</tbody></table>';
@@ -388,12 +395,12 @@ function dash(){
 
 function exportCSV(){
   const {queries,assistants,competitors}=store.cfg;
-  const cols=['run','query','surface','no_ai_answer','mentioned','recommended','position','positioning','own_site_cited','third_party_pages','accuracy','competitors_named','ad_shown','notes'];
+  const cols=['run','query','surface','no_ai_answer','mentioned','recommended','position','positioning','own_site_cited','third_party_pages','cited_page_supports_answer','can_act','accuracy','competitors_named','ad_shown','notes'];
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const lines=[cols.join(',')];
   ['baseline','current'].forEach(r=>queries.forEach(qq=>assistants.forEach(a=>{
     const c=store[r][key(qq,a)]; if(!c)return;
-    lines.push([r,qq,a,!!c.noai,!!c.mentioned,!!c.rec,c.pos||'',c.posn||'',!!c.cited,c.src||'',c.acc||'',(c.comps||[]).filter(x=>competitors.includes(x)).join('; '),c.ad||'',c.note||''].map(q).join(','));
+    lines.push([r,qq,a,!!c.noai,!!c.mentioned,!!c.rec,c.pos||'',c.posn||'',!!c.cited,c.src||'',c.sup||'',c.act||'',c.acc||'',(c.comps||[]).filter(x=>competitors.includes(x)).join('; '),c.ad||'',c.note||''].map(q).join(','));
   })));
   const blob=new Blob([lines.join('\n')],{type:'text/csv'});
   const u=URL.createObjectURL(blob), el=document.createElement('a');
@@ -401,7 +408,7 @@ function exportCSV(){
 }
 
 function CASE_HTML(){
-  return `<p><b>Built and measured with this scorecard</b> during the relaunch of an <b>established brand's website and go-to-market</b> — positioning, site, and AEO rebuilt from the ground up (anonymized). Across <b>one run of 10 buyer questions × 4 assistants</b>:</p>
+  return `<p><b>Built and measured with this scorecard</b> during the relaunch of an <b>education startup's website and go-to-market</b> — positioning, site, and AEO rebuilt from the ground up (anonymized). Across <b>one run of 10 buyer questions × 4 assistants</b>:</p>
     <div class="big"><div>67%<span>Recommendation</span></div><div>46%<span>Cited (of mentions)</span></div><div>46%<span>Share of voice</span></div><div>2.6<span>Avg position</span></div></div>
     <p class="muted">It surfaced an actionable per-assistant gap — the site was cited in ~71% of ChatGPT and Perplexity answers that named the brand, but in 14% of Gemini's. The same method applies to any launch: a new AI product, a fintech rollout, or a scaleup repositioning its platform.</p>`;
 }

@@ -1,81 +1,64 @@
 # AI Visibility Scorecard
 
-> Part of **[Aurics](https://github.com/raina7sri/aurics)** — AI-native GTM tools, built in the open. · [aurics.ai](https://aurics.ai)
+A free, browser-based tool for checking whether AI assistants recommend a business when buyers ask questions, and whether what they say about it is right.
 
-A free, open-source tool to measure how AI answer surfaces — **ChatGPT, Gemini, Perplexity, Claude, and Google's AI Overviews and AI Mode** — recommend, mention, and cite a brand when buyers ask category questions. It answers the question traditional SEO tools can't: **is my brand actually surfacing in AI search?** (Also known as AEO / Answer Engine Optimization.)
+I built it with Claude Code as part of [Aurics.ai](https://aurics.ai) and use it on my own and client sites. It is open source so the method is visible and reusable.
 
-Runs entirely in the browser. No backend, no API keys, no cost. Works for any brand or category — from local services to enterprise product launches.
-
-**Live demo:** [aurics.ai/scorecard](https://aurics.ai) · Built on Claude Code as part of an AI-native GTM measurement stack.
-
-**Substack:** [Building the AI Visibility Tracker](https://gtmbuilder.substack.com/p/one-ai-assistant-gap-is-still-a-gtm)
-
-**Substack:** [4 AI Tools to Answer What To Do About AEO](https://gtmbuilder.substack.com/p/experience-why-i-built-four-aeo-tools)
-
-**Substack:** [6-Layer AEO + SEO Build Checklist for an AI-Native Marketing Engine](https://gtmbuilder.substack.com/p/framework-an-aeo-seo-build-checklist)
+**Try it:** [live tool](https://raina7sri.github.io/ai-visibility-scorecard/) · **About it:** [Aurics.ai page](https://aurics.ai/labs/ai-visibility-scorecard) · **Write-ups:** [building the tracker](https://gtmbuilder.substack.com/p/one-ai-assistant-gap-is-still-a-gtm), [four AEO tools](https://gtmbuilder.substack.com/p/experience-why-i-built-four-aeo-tools), [the six-layer AEO + SEO checklist](https://gtmbuilder.substack.com/p/framework-an-aeo-seo-build-checklist)
 
 ---
 
-## The six metrics
+## What it does
 
-| Metric | Definition |
+You pick about 10 questions your buyers actually ask. You ask each one in six AI surfaces: ChatGPT, Gemini, Perplexity, Claude, Google AI Overviews and Google AI Mode. You record what each answer says about the business, and the dashboard turns those records into the measures below, reported for each surface separately.
+
+## What it measures
+
+| Measure | The question it answers |
 |---|---|
-| **Recommendation Rate** | % of scored responses where the brand is *actively recommended* (not merely listed) |
-| **Mention Rate** | % of scored responses where the brand is named at all |
-| **Share of Voice** | brand mentions ÷ (brand + competitor) mentions |
-| **Citation Rate** | % of mentions where the brand's website is cited/linked as a source |
-| **Accuracy** *(optional)* | factual claims about the brand that are correct ÷ claims made (needs brand ground-truth) |
-| **Average Position** | mean rank when the brand is listed among options (lower is better) |
+| **Recommendation rate** | Does the answer recommend the business, not just list it? |
+| **Mention rate** | Is the business named at all? |
+| **Share of voice** | How often is it named compared with competitors? |
+| **Citation rate** | When it is named, is its website linked as a source? |
+| **Positioning right** | Is it described the way it describes itself, or as a narrower version? |
+| **Accuracy** | Are the facts right: price, offer, location, hours? |
+| **Cited page supports answer** | Does the linked page actually back up what the answer says? |
+| **Can act** | Could a buyer act on the answer: right offer, booking link and phone number? |
+| **Average position** | Where does it appear in a list of options? |
+| **Third-party pages cited** | Which other sites does the answer rely on? This becomes the list of outside pages to correct or get onto. |
+| **Ad shown** | Is there a paid placement, the business's or a competitor's? Kept separate from the unpaid answer. |
+| **No AI answer** | Google showed no AI answer for that question. Left out of the rates. |
 
-Plus a **per-assistant breakdown** — visibility differs meaningfully across ChatGPT vs Gemini vs Perplexity vs Claude, and that gap is usually where the action is.
+## Why it is scored by hand
 
-## Why human-in-the-loop (methodology)
+The developer versions of these models (their APIs) do not answer the way the consumer apps do: the apps search the web and cite sources live. Automating the consumer apps breaks their terms. So the faithful measurement is to ask the question in the real app and record what a buyer would see. The tool makes that fast and consistent.
 
-Scoring is manual by design. The raw model **APIs are not the consumer assistants** — they don't reproduce the live browsing/grounding that ChatGPT, Gemini, and Perplexity use to answer real users, so API runs would give misleading numbers, and scraping the consumer UIs is fragile and against ToS. The only faithful measurement is to **run the query in the real assistant, read the answer, and score what you see.** That's what this tool streamlines — and it's why it costs nothing to run.
+## Where it has been used
 
-## Quick start
+On an education startup's relaunched website (anonymized), one run of 10 buyer questions across four assistants found the business recommended in 67% of answers, while Gemini linked the site far less often than ChatGPT and Perplexity did. A later check caught ChatGPT recommending the business with the wrong offer, which is why accuracy and "can act" are scored separately from being recommended.
 
-1. **Download or clone** this repo.
-2. **Open `index.html`** in any browser (double-click — no server needed).
-3. You'll see the demo dashboard populated with a fictional brand's dataset.
-4. To score your own: run each **query** in each **assistant**, then fill each row (Mentioned / Rec / Position / Cited / Accuracy / Competitors named). The dashboard recalculates live. Your data stays in your browser (`localStorage`).
-5. Use **Baseline** and **Current** runs to measure before/after an optimization push. **Export CSV** to archive.
+## How to use it
 
-## Customize (no code changes)
+1. Open the [live tool](https://raina7sri.github.io/ai-visibility-scorecard/), or download this repository and open `index.html` in a browser. Nothing to install; your scores stay in your browser.
+2. Under **Configure**, enter your business, competitors, questions and AI surfaces.
+3. Ask each question in each surface, in a fresh chat, and record the answer in its row.
+4. Save the first pass as **Baseline**. Re-score in **Current** each month to see what changed. **Export CSV** to keep a record.
 
-Everything is in **`data.js`** — edit it and reload:
+Mix quick lookups ("best X near me") with research questions ("which X works for my situation"). Answers vary from run to run, so repeat your few most important questions three times.
 
-```js
-window.SCORECARD_DATA = {
-  brand: "Your Brand",
-  competitors: ["Rival A", "Rival B", ...],
-  assistants: ["ChatGPT", "Gemini", "Perplexity", "Claude", "Google AI Overviews", "Google AI Mode"],
-  queries: ["your buyer-intent query 1", ...],
-  demo: { baseline: { /* pre-scored cells */ }, current: {} },
-  githubUrl: "...", auricsUrl: "..."
-};
-```
+Two kinds of data appear on the page. The case study figures under "Field-Tested in Production" come from a real run on the education startup's site, anonymized as ABC. The scoring table that loads first is filled with sample data (an illustrative brand and competitors) so the dashboard works before you add your own; it will be replaced with the real December run, anonymized.
 
-You can also edit brand/competitors/queries live via the **Configure** panel in the UI.
+## Files
 
-## What's in the box
-
-- `index.html` — the tool + page (only depends on `data.js`)
-- `data.js` — the dataset (edit this)
-- `logo.svg` — header logo
-- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` — icons
-- `og-image.png` — social share card (1200×630)
-- `README.md` — you're reading it
-- `LICENSE` — MIT
-
-## Notes on the demo data
-
-The bundled dataset scores a **fictional placeholder brand ("ABC")** with **illustrative** numbers — including a Baseline and a "Current" run so you can see the before/after view — so the demo works out of the box with no real client data. Swap in your own brand and score real runs to get real numbers. The tool supports any number of queries and assistants.
-
-## License
-
-MIT — see [LICENSE](LICENSE). Use it, fork it, ship it.
+- `index.html`: the tool and page
+- `data.js`: the demo data and default settings (edit it to change the defaults)
+- Icons, logo and social image
+- `LICENSE`: MIT
 
 ## Changelog
+
+- **2026-12-11:** README rewritten for readers who are not developers. Case study now described as an education startup.
+
+- **2026-12-10:** Two new per-answer fields and dashboard cards: **Cited page supports answer** (Yes, Partial, No) and **Can act** (right offer, link and phone). Both are in the CSV export. Run guidance now says to mix quick lookups with research questions and to re-run the highest-stakes questions three times, since single runs vary.
 
 - **2026-12-08:** Google AI Overviews and AI Mode added as default surfaces, with a "No AI answer" mark that is excluded from rates. New per-answer fields: positioning (described in full, partially, or wrongly), third-party pages cited (your off-site list), and ad shown (yours, a competitor's, or none), tracked apart from organic presence. Per-surface table shows "not scored yet" instead of 0%. CSV export restored (the button had no function behind it). Case study corrected to 10 questions × 4 assistants.
